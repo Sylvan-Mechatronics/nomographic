@@ -22,7 +22,8 @@ services:
     volumes:
       - arcadedb-data:/home/arcadedb/databases
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:2480/api/v1/ready"]
+      # The image is busybox-based and has no curl.
+      test: ["CMD", "wget", "-q", "-T", "2", "-O", "/dev/null", "http://127.0.0.1:2480/api/v1/ready"]
       interval: 5s
       timeout: 3s
       retries: 10
